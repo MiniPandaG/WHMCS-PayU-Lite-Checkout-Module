@@ -8,8 +8,8 @@ Este es un **módulo sencillo** para integrar PayU Latam en WHMCS mediante **Web
 
 ## Archivos incluidos
 
-- `payu.php` → Lógica principal del módulo y generación del formulario de pago.
-- `callback/payu.php` → Callback que procesa los pagos recibidos desde PayU.
+- `modules/gateways/payu.php` → Lógica principal del módulo y generación del formulario de pago.
+- `modules/gateways/callback/payu.php` → Callback que procesa los pagos recibidos desde PayU.
 
 ---
 
@@ -17,8 +17,8 @@ Este es un **módulo sencillo** para integrar PayU Latam en WHMCS mediante **Web
 
 1. Subir los archivos a tu instalación de WHMCS:
 
-modules/gateways/payu.php
-modules/gateways/callback/payu.php
+`modules/gateways/payu.php`
+`modules/gateways/callback/payu.php`
 
 
 2. Ingresar al **WHMCS Admin Panel**:
@@ -65,7 +65,6 @@ Setup → Payments → Payment Gateways → Activate/Configure
 
 ## Seguridad
 
-- Las credenciales reales **no se almacenan en el código**, sino en la **base de datos de WHMCS** (`tblpaymentgateways`).
 - El callback utiliza **SHA-256** para validar la autenticidad de los pagos.
 - La referencia de la factura (`referenceCode`) se genera **única por intento**, evitando pagos duplicados.
 
@@ -76,21 +75,4 @@ Setup → Payments → Payment Gateways → Activate/Configure
 - Módulo **básico**: puede requerir cambios según tu versión de WHMCS o PayU.
 - No incluye manejo avanzado de errores o devoluciones automáticas.
 - Es responsabilidad del usuario mantener **seguras las credenciales**.
-- La firma del formulario sigue siendo **MD5**, que es suficiente para Web Checkout, pero no es ideal para seguridad máxima.
-
----
-
-## Conclusión
-
-Este módulo es **100% funcional** y debería procesar pagos correctamente si se configura bien, pero:
-
-- Úsalo bajo tu **propia responsabilidad**
-- No está pensado para producción de alta seguridad sin revisión adicional
-- Es recomendable probar primero en **modo sandbox** antes de activar pagos reales.
-
----
-
-## Créditos
-
-Desarrollado por Panda G con asistencia de ChatGPT.  
-Inspirado en la documentación oficial de **PayU Latam**.
+- La firma del formulario es **MD5**, que es suficiente para Web Checkout, pero no es ideal para seguridad máxima.
